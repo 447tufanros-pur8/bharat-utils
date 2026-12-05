@@ -1,0 +1,60 @@
+{
+  "name": "bharat-utils",
+  "version": "0.1.0",
+  "description": "Tiny, zero-dependency helpers for Indian developers: PAN, GSTIN, IFSC, UPI, Aadhaar validation, ₹ lakh/crore formatting, financial-year dates and more.",
+  "keywords": [
+    "india",
+    "pan",
+    "gstin",
+    "gst",
+    "ifsc",
+    "upi",
+    "aadhaar",
+    "inr",
+    "rupee",
+    "lakh",
+    "crore",
+    "validation",
+    "pincode"
+  ],
+  "license": "MIT",
+  "author": "Yogeshwaran73",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Yogeshwaran73/bharat-utils.git"
+  },
+  "homepage": "https://github.com/Yogeshwaran73/bharat-utils#readme",
+  "bugs": {
+    "url": "https://github.com/Yogeshwaran73/bharat-utils/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
