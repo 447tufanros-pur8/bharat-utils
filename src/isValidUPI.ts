@@ -1,7 +1,9 @@
 /**
- * Validate UPI ID format.
+ * Checks whether a string is a valid UPI ID format.
  *
- * TODO: Not implemented yet. See GitHub issue #6 and CONTRIBUTING.md.
+ * A UPI ID looks like "name@bank":
+ * - before the @: 2–256 characters (letters, digits, ".", "_", "-")
+ * - after the @: 2–64 letters (the bank / PSP handle)
  *
  * @example
  *   isValidUPI("yogesh@okaxis") // true
@@ -10,5 +12,6 @@
  *   isValidUPI("a@b") // false
  */
 export function isValidUPI(value: string): boolean {
-  throw new Error("isValidUPI is not implemented yet. Pick up issue #6!");
+  if (typeof value !== "string") return false;
+  return /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z]{2,64}$/.test(value.trim());
 }
