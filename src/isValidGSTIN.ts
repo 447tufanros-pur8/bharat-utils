@@ -1,13 +1,26 @@
 /**
  * Validate GST number including checksum.
- *
- * TODO: Not implemented yet. See GitHub issue #2 and CONTRIBUTING.md.
- *
- * @example
- *   isValidGSTIN("27AAPFU0939F1ZV") // true
- *   isValidGSTIN("27AAPFU0939F1ZA") // false (bad checksum)
- *   isValidGSTIN("27AAPFU0939F1") // false
  */
 export function isValidGSTIN(value: string): boolean {
-  throw new Error("isValidGSTIN is not implemented yet. Pick up issue #2!");
+  const chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+  const pattern = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
+
+  if (!pattern.test(value)) {
+    return false;
+  }
+
+  let sum = 0;
+
+  for (let i = 0; i < 14; i++) {
+    const digit = chars.indexOf(value[i]);
+    const factor = (i % 2) + 1;
+    const product = digit * factor;
+
+    sum += Math.floor(product / 36) + (product % 36);
+  }
+
+  const checksum = (36 - (sum % 36)) % 36;
+
+  return value[14] === chars[checksum];
 }
